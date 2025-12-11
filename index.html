@@ -7,7 +7,11 @@
 
 <style>
   :root{ --glow:#ffd700; }
-  *{ box-sizing:border-box; font-family:"Poppins",sans-serif; margin:0; padding:0; }
+  *{
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+    margin:0; padding:0;
+  }
 
   body{
     background:#0b1020;
@@ -15,16 +19,18 @@
     overflow:hidden;
   }
 
-  /* ----------- PANTALLA 1 (foto) ----------- */
-  .screen1{
+  /* -------------------- PANTALLA 1 -------------------- */
+  .screen1, .screen2, .screen3{
     position:absolute;
-    width:100%;
-    height:100%;
-    display:flex;
+    width:100%; height:100%;
+    display:none;
     align-items:center;
     justify-content:center;
     flex-direction:column;
+    padding:20px;
+    text-align:center;
   }
+  .screen1{ display:flex; }
 
   .card{
     width:100%;
@@ -43,15 +49,24 @@
 
   .overlay{
     position:absolute;
-    bottom:0;
-    left:0; right:0;
+    bottom:0; left:0; right:0;
     padding:18px;
     background:linear-gradient(0deg, rgba(0,0,0,0.7), transparent);
     text-align:center;
   }
 
-  .question{ color:white; font-size:24px; font-weight:700; margin-bottom:12px; }
-  .choices{ display:flex; justify-content:center; gap:12px; }
+  .question{
+    color:white;
+    font-size:24px;
+    font-weight:700;
+    margin-bottom:12px;
+  }
+
+  .choices{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+  }
 
   .btn{
     padding:10px 16px;
@@ -61,65 +76,19 @@
     font-weight:700;
     font-size:16px;
   }
+
   .btn-1{ background:#ff9ac4; }
   .btn-2{ background:#7bb6ff; color:white; }
 
-  /* ----------- PANTALLA 2 (carta + globos) ----------- */
-  .screen2{
-    position:absolute;
-    width:100%;
-    height:100%;
-    display:none;
-    justify-content:center;
-    align-items:center;
-    flex-direction:column;
-    color:white;
-    text-align:center;
-    padding:20px;
-  }
-
-  /* Globos */
-  .balloons{
-    position:absolute;
-    width:100%;
-    height:100%;
-    overflow:hidden;
-    z-index:-1;
-  }
-  .balloon{
-    position:absolute;
-    width:65px;
-    height:85px;
-    border-radius:50%;
-    opacity:0.9;
-    animation: float 5s infinite ease-in-out;
-  }
-  .balloon:after{
-    content:"";
-    position:absolute;
-    bottom:-18px;
-    left:50%;
-    width:2px;
-    height:25px;
-    background:white;
-    transform:translateX(-50%);
-  }
-  @keyframes float{
-    0%{ transform:translateY(40px); }
-    50%{ transform:translateY(-40px); }
-    100%{ transform:translateY(40px); }
-  }
-
-  /* Carta */
+  /* -------------------- PANTALLA 2 -------------------- */
   .carta-box{
-    background:white;
-    color:black;
+    background:white; color:black;
     padding:20px;
-    width:90%;
-    max-width:600px;
+    width:90%; max-width:600px;
     border-radius:15px;
     box-shadow:0 0 20px rgba(255,255,255,0.4);
   }
+
   .final{
     margin-top:15px;
     font-size:30px;
@@ -128,16 +97,103 @@
     text-shadow:0 0 10px rgba(255,215,0,0.5);
   }
 
+  .next-btn{
+    margin-top:20px;
+    padding:12px 25px;
+    background:#ff9ac4;
+    border:none;
+    border-radius:12px;
+    font-weight:700;
+    cursor:pointer;
+  }
+
+  /* Globos */
+  .balloons{
+    position:absolute;
+    width:100%; height:100%;
+    overflow:hidden;
+    z-index:-1;
+  }
+
+  .balloon{
+    position:absolute;
+    width:65px; height:85px;
+    border-radius:50%;
+    opacity:0.9;
+    animation: float 5s infinite ease-in-out;
+  }
+
+  .balloon:after{
+    content:"";
+    position:absolute;
+    bottom:-18px; left:50%;
+    width:2px; height:25px;
+    background:white;
+    transform:translateX(-50%);
+  }
+
+  @keyframes float{
+    0%{ transform:translateY(40px); }
+    50%{ transform:translateY(-40px); }
+    100%{ transform:translateY(40px); }
+  }
+
+  /* -------------------- PANTALLA 3 -------------------- */
+  .gift-title{
+    font-size:32px;
+    font-weight:900;
+    color:#ffd700;
+    margin-bottom:10px;
+    text-shadow:0 0 10px #ff5e7e, 0 0 20px #ffd700;
+  }
+
+  .gift-img{
+    width:90%; max-width:350px;
+    border-radius:15px;
+    margin-bottom:15px;
+    box-shadow:0 0 25px rgba(255,255,255,0.7);
+  }
+
+  /* Lluvia de CEROTA iluminada */
+  .rain-container{
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    pointer-events:none;
+    overflow:hidden;
+  }
+
+  .cerota{
+  position:absolute;
+  top:-30px;
+  font-size:24px;
+  font-weight:900;
+  color:#ff5e7e;
+  text-shadow:
+    0 0 3px #ff5e7e,
+    0 0 5px #ffd700; /* brillo sutil */
+  animation: caer 3s linear infinite;
+}
+
+  
+
+  @keyframes caer{
+    0%{ transform:translateY(-40px); opacity:1; }
+    100%{ transform:translateY(120vh); opacity:0; }
+  }
 </style>
 </head>
+
 <body>
 
-<!-- ----------- PANTALLA 1 ----------- -->
+<!-- ---------------- PANTALLA 1 ---------------- -->
 <div class="screen1" id="screen1">
   <div class="card">
     <img src="Img/ñaña.jpg" alt="Foto de cumple">
+
     <div class="overlay">
       <div class="question">Sos Ñaña, ¿sí o sí?</div>
+
       <div class="choices">
         <button class="btn btn-1" id="si">Sí</button>
         <button class="btn btn-2" id="no">Sí</button>
@@ -146,10 +202,9 @@
   </div>
 </div>
 
-<!-- ----------- PANTALLA 2 ----------- -->
+<!-- ---------------- PANTALLA 2 ---------------- -->
 <div class="screen2" id="screen2">
 
-  <!-- Globos -->
   <div class="balloons">
     <div class="balloon" style="left:5%; background:#ff6b81; animation-delay:0s;"></div>
     <div class="balloon" style="left:20%; background:#70a1ff; animation-delay:.5s;"></div>
@@ -161,8 +216,23 @@
   <div class="carta-box">
     <p id="texto"></p>
     <div class="final">FELICIDADES ÑAÑA 🎉</div>
+    <button class="next-btn" id="next">Siguiente ➜</button>
+  </div>
+</div>
+
+<!-- ---------------- PANTALLA 3 ---------------- -->
+<div class="screen3" id="screen3">
+
+  <div class="gift-title">TU REGALO 🎁</div>
+  <img src="IMAGENES/61MF19GkqpL._AC_SL1200_.jpg" class="gift-img" alt="Tu regalo">
+
+  <div class="carta-box">
+    <p class="texto3">
+      sos una gran ñaña, pero igual sos mi amiguita que quiero tanto, y pues felicidades
+    </p>
   </div>
 
+  <div class="rain-container" id="rain"></div>
 </div>
 
 <!-- Audios -->
@@ -172,24 +242,22 @@
 <script>
 const screen1 = document.getElementById("screen1");
 const screen2 = document.getElementById("screen2");
+const screen3 = document.getElementById("screen3");
 
 const btnSi = document.getElementById("si");
 const btnNo = document.getElementById("no");
+const nextBtn = document.getElementById("next");
 
 const texto = document.getElementById("texto");
 const respuesta = document.getElementById("respuesta");
 const cumple = document.getElementById("cumple");
+const rain = document.getElementById("rain");
 
-const mensaje = `Felicidades negra te quiero mucho, me alegras tanto por todo.
-Seguí creciendo y avanzando en todas tus metas.
-Te quiero hedionda. que podas cumplir toda lo que te propongas negra, estoy feliz por vos como avanzas
-y me alegra por todo, acodarte que sos como una hermana hedionda cualquier cosa contas conmigo
-ya 16 año ya estas toda vieja hedionda, pero felicidades y que tengas una hermoso dia `;
+const mensaje = "Felicidades negra te quiero mucho, me alegras tanto por todo. Seguí creciendo y avanzando en todas tus metas. Te quiero hedionda. Que podas cumplir todo lo que te propongas negra, estoy feliz por vos, cómo avanzas y me alegra por todo. Acordate que sos como una hermana hedionda, cualquier cosa contás conmigo. Ya 16 años, ya estás toda vieja hedionda, pero felicidades y que tengas un hermoso día. Que le sigas echando ganas al estudio y que sigas bien. No te desanimés por cosas tontas negra, que podás disfrutar tu cumpleaños bien. Me alegro tanto por vos. Felicidades amiguita.";
 
 function mostrarCarta(){
   let i = 0;
   texto.textContent = "";
-
   const interval = setInterval(()=>{
     texto.textContent += mensaje[i] || "";
     i++;
@@ -198,8 +266,8 @@ function mostrarCarta(){
 }
 
 function accion(){
-  screen1.style.display = "none";   // oculta pantalla 1
-  screen2.style.display = "flex";   // muestra pantalla 2
+  screen1.style.display = "none";
+  screen2.style.display = "flex";
 
   respuesta.currentTime = 0;
   respuesta.play();
@@ -214,7 +282,29 @@ function accion(){
 
 btnSi.onclick = accion;
 btnNo.onclick = accion;
-</script>
 
+/* IR A PANTALLA 3 */
+nextBtn.onclick = () => {
+  screen2.style.display = "none";
+  screen3.style.display = "flex";
+  lluviaCerota();
+};
+
+/* LLUVIA DE CEROTA ILUMINADA */
+function lluviaCerota(){
+  setInterval(()=>{
+    const span = document.createElement("div");
+    span.classList.add("cerota");
+    span.textContent = "cerota";
+    span.style.left = Math.random()*100 + "%";
+    span.style.animationDuration = (2 + Math.random()*2) + "s";
+    rain.appendChild(span);
+    setTimeout(()=> span.remove(), 4000);
+  }, 200);
+}
+
+</script>
 </body>
 </html>
+
+
